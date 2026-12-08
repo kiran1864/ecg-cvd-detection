@@ -26,13 +26,22 @@ SUGGESTIONS = {
 
 # ---------------- Database ----------------
 def get_db():
-    return pymysql.connect(
-        host=os.environ.get("MYSQL_HOST", "localhost"),
-        user=os.environ.get("MYSQL_USER", "root"),
-        password=os.environ.get("MYSQL_PASSWORD", "kiran"),
-        database=os.environ.get("MYSQL_DB", "ecg_users"),
+    try:
+        cfg = dict(st.secrets["mysql"])   # online database (Streamlit Cloud secrets)
+    except Exception:
+        cfg = {}                          # no secrets -> use local MySQL
+    kwargs = dict(
+        host=cfg.get("host", "localhost"),
+        port=int(cfg.get("port", 3306)),
+        user=cfg.get("user", "root"),
+        password=cfg.get("password", "kiran"),
+        database=cfg.get("database", "ecg_users"),
         autocommit=True,
     )
+    if cfg.get("host"):                   # online database needs a secure connection
+        import certifi
+        kwargs["ssl_ca"] = certifi.where()
+    return pymysql.connect(**kwargs)
 
 
 def login_user(email, password):
