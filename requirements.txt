@@ -1,0 +1,11 @@
+streamlit
+pymysql
+opencv-python
+numpy
+scipy
+scikit-learn
+tensorflow
+joblib
+werkzeug
+pandas
+matplotlib
