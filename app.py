@@ -142,7 +142,7 @@ def home_page():
             with st.spinner("Analyzing..."):
                 result, confidence = predict_image(path)
         except ValueError:
-            st.error("Image not supported")
+            st.error("This does not look like an ECG image. Please upload a proper ECG image.")
             return
         finally:
             os.remove(path)
